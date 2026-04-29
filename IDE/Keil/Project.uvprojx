@@ -340,7 +340,7 @@
               <MiscControls>-Wno-invalid-source-encoding</MiscControls>
               <Define>FM33FK5XX</Define>
               <Undefine></Undefine>
-              <IncludePath>..\..\Src\CMSIS\Include;..\..\Src\Peripheral\Inc;..\..\Src\User;..\..\Src\User\Application\Inc;..\..\Src\User\BSP\Inc;..\..\Src\User\HAL\Inc;..\..\Src\Middlewares\FatFs\source;..\..\Src\Middlewares\tjpgd3\src;..\..\Src\Middlewares\FreeRTOS-Kernel\include;..\..\Src\Middlewares\FreeRTOS-Kernel\portable\ARM_CM33_NTZ\non_secure;..\..\Src\Middlewares\helix\pub</IncludePath>
+              <IncludePath>..\..\Src\CMSIS\Include;..\..\Src\Peripheral\Inc;..\..\Src\User;..\..\Src\User\Application\Inc;..\..\Src\User\BSP\Inc;..\..\Src\User\HAL\Inc;..\..\Src\Middlewares\FatFs\source;..\..\Src\Middlewares\tjpgd3\src;..\..\Src\Middlewares\helix\pub</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -878,11 +878,6 @@
               <FilePath>..\..\Src\User\Application\Src\Img_Reader.c</FilePath>
             </File>
             <File>
-              <FileName>JPEG.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\..\Src\User\Application\Src\JPEG.c</FilePath>
-            </File>
-            <File>
               <FileName>MP3.c</FileName>
               <FileType>1</FileType>
               <FilePath>..\..\Src\User\Application\Src\MP3.c</FilePath>
@@ -1086,6 +1081,24 @@
         </Group>
         <Group>
           <GroupName>Middlewares\FreeRTOS</GroupName>
+          <GroupOption>
+            <CommonProperty>
+              <UseCPPCompiler>0</UseCPPCompiler>
+              <RVCTCodeConst>0</RVCTCodeConst>
+              <RVCTZI>0</RVCTZI>
+              <RVCTOtherData>0</RVCTOtherData>
+              <ModuleSelection>0</ModuleSelection>
+              <IncludeInBuild>0</IncludeInBuild>
+              <AlwaysBuild>0</AlwaysBuild>
+              <GenerateAssemblyFile>0</GenerateAssemblyFile>
+              <AssembleAssemblyFile>0</AssembleAssemblyFile>
+              <PublicsOnly>0</PublicsOnly>
+              <StopOnExitCode>3</StopOnExitCode>
+              <CustomArgument></CustomArgument>
+              <IncludeLibraryModules></IncludeLibraryModules>
+              <ComprImg>1</ComprImg>
+            </CommonProperty>
+          </GroupOption>
           <Files>
             <File>
               <FileName>croutine.c</FileName>

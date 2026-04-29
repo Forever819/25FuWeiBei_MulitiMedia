@@ -1,19 +1,43 @@
 /*
 FM33FK5 48K RAM  256K FLASH
-*system_fm33fk5xx.c���й���Icache��IDWT�����ã�Ĭ�Ϲر�
-*GPTIM0 ���ڶ�ʱ�ж�
-*GPTIM1 ����Delay
-*BSTIM16 ����WAV DAC�����ʴ���
+*system_fm33fk5xx.c �?已配置Icache和IDWT等，默�?�关�?
+*GPTIM0 用于定时�?�?
+*GPTIM1 用于Delay
+*BSTIM16 用于WAV DAC采样率控�?
 -Lyrinc
 */
 
+// #define USE_FREERTOS 1  // �?�? FreeRTOS
+#define USE_FREERTOS 0 // 关闭 FreeRTOS，使�? while �?�?
+
 #include "main.h"
 #include "MP3.h"
-#include "FreeRTOS.h"
-#include "Task.h"
 
+#if USE_FREERTOS
+#include "FreeRTOS.h"
+#include "task.h"
 TaskHandle_t KeyTouchTask_Handle = NULL;
 TaskHandle_t GUITask_Handle = NULL;
+#endif
+
+#if USE_FREERTOS
+
+void vApplicationStackOverflowHook(
+	TaskHandle_t xTask,
+	char *pcTaskName)
+{
+	taskDISABLE_INTERRUPTS();
+	printf("STACK OVER FLOW! %s\r\n", pcTaskName);
+	for (;;)
+		;
+}
+void vApplicationMallocFailedHook(void)
+{
+	taskDISABLE_INTERRUPTS();
+	printf("MALLOC FAILED!\r\n");
+	for (;;)
+		;
+}
 
 void vDEBUGTask(void *pvParameters)
 {
@@ -31,24 +55,19 @@ void vKeyTouchTask(void *pvParameters)
 	(void)pvParameters;
 	while (1)
 	{
-		// Handle Key Scan
-
 		Key_Handler();
-		// Handle TFTScan
 		Scan_Handler();
 		FT6336_Scan();
-
 		vTaskDelay(pdMS_TO_TICKS(10));
 	}
 }
 
 void vGUITask(void *pvParameters)
 {
-	(void)pvParameters; /* ��ֹ���������� */
+	(void)pvParameters;
 
 	while (1)
 	{
-
 		Event_CallBack(displaymode, currnet_song_page, index, is_play, x_pos1);
 		vTaskDelay(pdMS_TO_TICKS(100));
 	}
@@ -56,42 +75,38 @@ void vGUITask(void *pvParameters)
 
 void CreateTask(void)
 {
-
 	xTaskCreate(
-		vGUITask,		/* ������ */
-		"GUI",			/* �������� */
-		1024,			/* ջ��С */
-		NULL,			/* ���� */
-		1,				/* ���ȼ� */
-		&GUITask_Handle /* ������ */
-	);
+		vGUITask,
+		"GUI",
+		1024,
+		NULL,
+		1,
+		&GUITask_Handle);
 	xTaskCreate(
-		vKeyTouchTask,		 /* ������ */
-		"Key_Touch",		 /* �������� */
-		128,				 /* ջ��С */
-		NULL,				 /* ���� */
-		1,					 /* ���ȼ� */
-		&KeyTouchTask_Handle /* ������ */
-	);
+		vKeyTouchTask,
+		"Key_Touch",
+		128,
+		NULL,
+		1,
+		&KeyTouchTask_Handle);
 	xTaskCreate(
-		vDEBUGTask,				  /* ������ */
-		"DEBUG",				  /* �������� */
-		configMINIMAL_STACK_SIZE, /* ջ��С */
-		NULL,					  /* ���� */
-		4,						  /* ���ȼ� */
-		NULL					  /* ������ */
-	);
+		vDEBUGTask,
+		"DEBUG",
+		configMINIMAL_STACK_SIZE,
+		NULL,
+		4,
+		NULL);
 }
+
+#endif // USE_FREERTOS
 
 int main(void)
 {
-
 	MF_Clock_Init();
 	FL_Init();
 	FL_DelayMs(200);
 
 	UARTx_Init(UART0, 115200); // PF0-RX PF1-TX
-	// Get Reset Case:
 	if (FL_RMU_IsActiveFlag_NRSTN(RMU))
 	{
 		printf("-------------****-------------");
@@ -105,8 +120,7 @@ int main(void)
 	}
 	printf("SystemCoreClock %d APB1 %u\r\n", SystemCoreClock, FL_CMU_GetAPB1ClockFreq());
 
-	//	SysTick_Init_IRQ();
-	GPTIM0_Init(10000 - 1, SystemCoreClock / 1000 / 1000 - 1);
+	GPTIM0_Init(72 - 1, 1000 - 1);
 	LED_Init();
 	Key_Init();
 	PAM8403_Init();
@@ -116,24 +130,35 @@ int main(void)
 	FF_Init();
 	GUI_Init();
 
+#if USE_FREERTOS
 	CreateTask();
 	vTaskStartScheduler();
-
+#else
 	while (1)
 	{
-
-		WAV_Play_Process_Loop();
+		static uint32_t tick_500ms = 0;
+		uint32_t now = HAL_GetTick();
+		if (now - tick_500ms >= 500)
+		{
+			tick_500ms = now;
+			printf("System Running\r\n");
+		}
+		Key_Handler();
+		// Scan_Handler();
+		// FT6336_Scan();
+		// Event_CallBack(displaymode, currnet_song_page, index, is_play, x_pos1);
+		// WAV_Play_Process_Loop();
 		MP3_Play_Process();
 	}
+#endif
 }
-
+extern uint32_t ticks;
 // 1ms isr
 void GPTIM0_IRQHandler(void)
 {
-	static uint32_t cnt1 = 0, cnt2 = 0, cnt3 = 0;
+	ticks++;
 	FL_GPTIM_ClearFlag_Update(GPTIM0);
 	FL_IWDT_ReloadCounter(IWDT);
-
 	LED_Handler();
 	WAV_Handler();
 }
@@ -189,21 +214,4 @@ void Key_Handler(void)
 		MP3_Play_Start(&file);
 		memset(s_mp3, 0x00, 30);
 	}
-}
-
-void vApplicationStackOverflowHook(
-	TaskHandle_t xTask,
-	char *pcTaskName)
-{
-	taskDISABLE_INTERRUPTS();
-	printf("STACK OVER FLOW! %s\r\n", pcTaskName);
-	for (;;)
-		;
-}
-void vApplicationMallocFailedHook(void)
-{
-	taskDISABLE_INTERRUPTS();
-	printf("MALLOC FAILED!\r\n");
-	for (;;)
-		;
 }

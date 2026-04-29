@@ -29,8 +29,8 @@
  */
 void MF_Clock_Init(void)
 {
-	SelXTHFToPLL(FL_CMU_PLL_PSC_DIV8, 72); // XTHF 8MHz / DIV8 → 1MHz × 72 = 72MHz  (PLLclock=72)
-//	SelRCHFToPLL(FL_CMU_RCHF_FREQUENCY_32MHZ,80);
+	SelXTHFToPLL(FL_CMU_PLL_PSC_DIV8, 80); // XTHF 8MHz / DIV8 → 1MHz × 72 = 72MHz  (PLLclock=72)
+	// SelRCHFToPLL(FL_CMU_RCHF_FREQUENCY_32MHZ,80);
 }
 
 void MF_Config_Init(void)

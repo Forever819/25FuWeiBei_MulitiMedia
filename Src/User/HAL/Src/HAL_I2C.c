@@ -54,7 +54,7 @@ void I2C1_Init(void)
     (void)FL_GPIO_Init(GPIOE, &GPIO_InitStruct); /*GPIO初始化*/
 
     FL_I2C_MasterMode_InitTypeDef defaultInitStruct;
-    defaultInitStruct.baudRate = 400000U;                   /*I2C波特率设置*/
+    defaultInitStruct.baudRate = 200000U;                   /*I2C波特率设置*/
     (void)FL_I2C_MasterMode_Init(I2C1, &defaultInitStruct); /*I2C初始化*/
 }
 static uint8_t I2C_Send_Bit(I2C_Type *I2Cx, uint8_t BIT_def)

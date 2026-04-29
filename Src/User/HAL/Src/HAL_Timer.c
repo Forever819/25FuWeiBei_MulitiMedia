@@ -1,6 +1,6 @@
 #include "HAL_Timer.h"
 uint32_t ticks = 0;
-#if 0
+#if 1
 #define SYSTICK_LOAD_VAL (SystemCoreClock / 1000 - 1)  // 1ms 重载值
 
 

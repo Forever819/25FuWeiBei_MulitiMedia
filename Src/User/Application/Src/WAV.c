@@ -15,11 +15,11 @@
 #include "LED.h"
 
 #define DAC_DATA_SHIFT 8 // 控制DAC输出幅值 从而控制音量
-#define DAC_BUFFER_SIZE 256
+#define DAC_BUFFER_SIZE 64
 #define WAV_READ_BUFFER_SIZE (DAC_BUFFER_SIZE * 4)
 #define WAV_Recorder_DIR_Path "0:/Record"
 
-#define WAV_Write_BUFFER_SIZE 256
+#define WAV_Write_BUFFER_SIZE 64
 
 static FIL record_file;
 static volatile WAV_DEC_MODE_e wav_dec_mode = WAV_DEC_HW;

@@ -18,6 +18,7 @@
 #define MIN_REMAIN 2048
 #define DAC_DATA_SHIFT 10
 #define PCM_BUFFER_SIZE (1152 * 2)
+// #define PCM_BUFFER_SIZE (1152 * 2)
 
 // 地址对齐
 // 1.处理器访问速度更快

@@ -17,7 +17,7 @@ targets:
   Debug:
     cppPreprocessAttrs:
       defineList:
-        - FM33fk5xx
+        - FM33FK5XX
       incList:
         - .
         - ../../../Src/CMSIS/Include
@@ -28,8 +28,6 @@ targets:
         - ../../../Src/User/HAL/Inc
         - ../../../Src/Middlewares/FatFs/source
         - ../../../Src/Middlewares/tjpgd3/src
-        - ../../../Src/Middlewares/FreeRTOS-Kernel/include
-        - ../../../Src/Middlewares/FreeRTOS-Kernel/portable/ARM_CM33_NTZ/non_secure
         - ../../../Src/Middlewares/helix/pub
       libList: []
     excludeList:
@@ -40,6 +38,10 @@ targets:
       - ../../../Src/Middlewares/FreeRTOS-Kernel/portable/MemMang/heap_2.c
       - ../../../Src/Middlewares/FreeRTOS-Kernel/portable/MemMang/heap_1.c
       - ../../../Src/Middlewares/FreeRTOS-Kernel/portable/ARM_CM33
+      - ../../../Src/Middlewares/FreeRTOS-Kernel
+      - ../../../Src/User/Application/Src/uart.c
+      - ../../../Src/User/Application/Src/stream.c
+      - ../../../Src/User/Application/Src/user_init.c
     settings: {}
     toolchain: AC6
     toolchainConfigMap:
@@ -52,16 +54,15 @@ targets:
           afterBuildTasks: []
           asm-compiler:
             $use: asm-auto
-            misc-controls: ""
           beforeBuildTasks: []
           c/cpp-compiler:
             language-c: c99
             language-cpp: c++11
-            link-time-optimization: false
-            optimization: level-0
+            optimization: level-fast
+            warnings: ac5-like-warnings
           global:
             output-debug-info: enable
-            use-microLIB: false
+            use-microLIB: true
           linker:
             $outputTaskExcludes:
               - .bin
@@ -129,5 +130,5 @@ targets:
           vendor: FMSH Devices
         otherCmds: ""
         proType: 1
-        speed: 8000
+        speed: 12000
     uploader: JLink

@@ -19,7 +19,7 @@ uint8_t TP_Init(void)
 	I2C1_Init();	    		   
 	if(FT6336_Init())
 	{
-		printf("Init Failed\r\n");
+		printf("Touch Init Failed\r\n");
 		return 1;
 	}
 	tp_dev.scan=FT6336_Scan;	//扫描函数指向GT911触摸屏扫描
