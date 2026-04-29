@@ -1,0 +1,63 @@
+# ===== 构建输出 =====
+# Keil
+Listings/
+Objects/
+*.lst
+*.crf
+*.dmp
+*.dep
+*.axf
+*.elf
+*.hex
+*.bin
+*.map
+*.out
+*.iex
+*.htm
+*.build_log.htm
+*.lnp
+*.sct.bak
+JLinkLog.txt
+
+# EIDE
+build/
+bin/
+obj/
+out/
+
+# ===== 编译中间文件 =====
+*.o
+*.d
+*.obj
+*.lib
+*.a
+
+# ===== IDE 用户特定文件 =====
+# Keil
+*.uvguix.*
+# JLinkSettings.ini
+# EventRecorderStub.scvd
+
+# EIDE
+.eide/log/
+.eide.usr.ctx.json
+
+# VSCode
+.vscode/launch.json
+.settings/
+
+# ===== DFP Pack 副本 =====
+.pack/
+FMSH.FM33FK5XX_DFP.*.pack
+
+# ===== eide 模板 =====
+*.ept
+*.eide-template
+
+# ===== 参考例程 (仅保留 zip 备份, 本地修改不入 git) =====
+EVAL_EXAMPLE/
+
+# ===== OS 文件 =====
+Desktop.ini
+Thumbs.db
+.DS_Store

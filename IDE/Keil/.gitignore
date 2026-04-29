@@ -1,0 +1,25 @@
+
+# project out
+/build
+/bin
+/obj
+/out
+# 忽略规则
+.vscode/launch.json
+.settings/
+.eide/log/
+.eide.usr.ctx.json
+
+# 编译输出
+build/
+bin/
+obj/
+out/
+Listings/
+Objects/
+
+# eide 模板
+*.ept
+*.eide-template
+
+./Keil
