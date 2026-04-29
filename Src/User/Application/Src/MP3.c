@@ -14,7 +14,7 @@
 #include "PAM8403.h"
 #include "SGMUX.h"
 #include "led.h"
-#if 0
+#if 1
 #define MIN_REMAIN 2048
 #define DAC_DATA_SHIFT 10
 #define PCM_BUFFER_SIZE (1152 * 2)

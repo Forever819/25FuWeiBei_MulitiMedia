@@ -1,9 +1,9 @@
 /*
 FM33FK5 48K RAM  256K FLASH
-*system_fm33fk5xx.cÀïÓÐ¹ØÓÚIcacheºÍIDWTµÄÅäÖÃ£¬Ä¬ÈÏ¹Ø±Õ
-*GPTIM0 ÓÃÓÚ¶¨Ê±ÖÐ¶Ï
-*GPTIM1 ÓÃÓÚDelay
-*BSTIM16 ÓÃÓÚWAV DAC²ÉÑùÂÊ´¥·¢
+*system_fm33fk5xx.cï¿½ï¿½ï¿½Ð¹ï¿½ï¿½ï¿½Icacheï¿½ï¿½IDWTï¿½ï¿½ï¿½ï¿½ï¿½Ã£ï¿½Ä¬ï¿½Ï¹Ø±ï¿½
+*GPTIM0 ï¿½ï¿½ï¿½Ú¶ï¿½Ê±ï¿½Ð¶ï¿½
+*GPTIM1 ï¿½ï¿½ï¿½ï¿½Delay
+*BSTIM16 ï¿½ï¿½ï¿½ï¿½WAV DACï¿½ï¿½ï¿½ï¿½ï¿½Ê´ï¿½ï¿½ï¿½
 -Lyrinc
 */
 
@@ -44,7 +44,7 @@ void vKeyTouchTask(void *pvParameters)
 
 void vGUITask(void *pvParameters)
 {
-	(void)pvParameters; /* ·ÀÖ¹±àÒëÆ÷¾¯¸æ */
+	(void)pvParameters; /* ï¿½ï¿½Ö¹ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 
 	while (1)
 	{
@@ -58,28 +58,28 @@ void CreateTask(void)
 {
 
 	xTaskCreate(
-		vGUITask,		/* ÈÎÎñº¯Êý */
-		"GUI",			/* ÈÎÎñÃû³Æ */
-		1024,			/* Õ»´óÐ¡ */
-		NULL,			/* ²ÎÊý */
-		1,				/* ÓÅÏÈ¼¶ */
-		&GUITask_Handle /* ÈÎÎñ¾ä±ú */
+		vGUITask,		/* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		"GUI",			/* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		1024,			/* Õ»ï¿½ï¿½Ð¡ */
+		NULL,			/* ï¿½ï¿½ï¿½ï¿½ */
+		1,				/* ï¿½ï¿½ï¿½È¼ï¿½ */
+		&GUITask_Handle /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 	);
 	xTaskCreate(
-		vKeyTouchTask,		 /* ÈÎÎñº¯Êý */
-		"Key_Touch",		 /* ÈÎÎñÃû³Æ */
-		128,				 /* Õ»´óÐ¡ */
-		NULL,				 /* ²ÎÊý */
-		1,					 /* ÓÅÏÈ¼¶ */
-		&KeyTouchTask_Handle /* ÈÎÎñ¾ä±ú */
+		vKeyTouchTask,		 /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		"Key_Touch",		 /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		128,				 /* Õ»ï¿½ï¿½Ð¡ */
+		NULL,				 /* ï¿½ï¿½ï¿½ï¿½ */
+		1,					 /* ï¿½ï¿½ï¿½È¼ï¿½ */
+		&KeyTouchTask_Handle /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 	);
 	xTaskCreate(
-		vDEBUGTask,				  /* ÈÎÎñº¯Êý */
-		"DEBUG",				  /* ÈÎÎñÃû³Æ */
-		configMINIMAL_STACK_SIZE, /* Õ»´óÐ¡ */
-		NULL,					  /* ²ÎÊý */
-		4,						  /* ÓÅÏÈ¼¶ */
-		NULL					  /* ÈÎÎñ¾ä±ú */
+		vDEBUGTask,				  /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		"DEBUG",				  /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
+		configMINIMAL_STACK_SIZE, /* Õ»ï¿½ï¿½Ð¡ */
+		NULL,					  /* ï¿½ï¿½ï¿½ï¿½ */
+		4,						  /* ï¿½ï¿½ï¿½È¼ï¿½ */
+		NULL					  /* ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½ */
 	);
 }
 
@@ -140,11 +140,11 @@ void GPTIM0_IRQHandler(void)
 
 void Key_Handler(void)
 {
-	// static FIL file;
-	// FRESULT res;
-	// char Song_name[30] = "music/Sophis~1";
-	// char s_mp3[30] = {0};
-	// char s_wav[30] = {0};
+	static FIL file;
+	FRESULT res;
+	char Song_name[30] = "music/Sophis~1";
+	char s_mp3[30] = {0};
+	char s_wav[30] = {0};
 	Key_Scan(&Key1);
 	Key_Scan(&Key2);
 	Key_Scan(&Key3);
@@ -152,42 +152,42 @@ void Key_Handler(void)
 	if (Key1.flag_short_pressed)
 	{
 		Key1.flag_short_pressed = 0;
-		// WAV_Record(5000);
+		WAV_Record(5000);
 	}
 	if (Key2.flag_long_pressed)
 	{
 		Key2.flag_long_pressed = 0;
-		// FF_Delete_Dir("0:/Record");
+		FF_Delete_Dir("0:/Record");
 	}
 	if (Key2.flag_short_pressed)
 	{
 		Key2.flag_short_pressed = 0;
 
-		// uint16_t file_num = 0;
-		// char newfilename[32] = {"0:/Record"};
-		// FF_search_files(newfilename, ".wav", &file_num);
-		// if (file_num)
-		// {
-		// 	sprintf(newfilename, "%s/%d.wav", "0:/Record", file_num - 1);
-		// 	WAV_Play(newfilename);
-		// }
+		uint16_t file_num = 0;
+		char newfilename[32] = {"0:/Record"};
+		FF_search_files(newfilename, ".wav", &file_num);
+		if (file_num)
+		{
+			sprintf(newfilename, "%s/%d.wav", "0:/Record", file_num - 1);
+			WAV_Play(newfilename);
+		}
 	}
 	if (Key3.flag_short_pressed)
 	{
 		Key3.flag_short_pressed = 0;
-		// WAV_Play(strcat(strcat(s_wav, Song_name), ".wav"));
-		// memset(s_wav, 0x00, 30);
+		WAV_Play(strcat(strcat(s_wav, Song_name), ".wav"));
+		memset(s_wav, 0x00, 30);
 	}
 	if (Key4.flag_short_pressed)
 	{
 		Key4.flag_short_pressed = 0;
-		// res = f_open(&file, strcat(strcat(s_mp3, Song_name), ".mp3"), FA_READ);
-		// if (res != FR_OK)
-		// {
-		// 	printf("f_open failed %d \\r\n", res);
-		// }
-		// MP3_Play_Start(&file);
-		// memset(s_mp3, 0x00, 30);
+		res = f_open(&file, strcat(strcat(s_mp3, Song_name), ".mp3"), FA_READ);
+		if (res != FR_OK)
+		{
+			printf("f_open failed %d \\r\n", res);
+		}
+		MP3_Play_Start(&file);
+		memset(s_mp3, 0x00, 30);
 	}
 }
 

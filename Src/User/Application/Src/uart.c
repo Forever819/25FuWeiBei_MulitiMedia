@@ -148,7 +148,7 @@ int32_t UartSetConfig(UART_Type *UARTx, uint8_t *config)
                     UART_BaudRate[1] = baudRate;
                     break;
             }
-            baudRate = (uint32_t)((float)64000000 / baudRate + 0.5);
+            baudRate = (uint32_t)((float)SystemCoreClock / baudRate + 0.5);
             break;
         default: return -1;
     }

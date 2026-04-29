@@ -244,8 +244,8 @@ FRESULT FF_get_file_by_index(const char *path, const char *suffix, uint16_t inde
 					return 0;
         }
 				
+	        file_index++;
       }
-			file_index++;
     }
   }
 

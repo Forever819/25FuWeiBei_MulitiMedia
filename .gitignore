@@ -46,6 +46,9 @@ out/
 .vscode/launch.json
 .settings/
 
+# ===== Claude Code =====
+.claude/
+
 # ===== DFP Pack 副本 =====
 .pack/
 FMSH.FM33FK5XX_DFP.*.pack

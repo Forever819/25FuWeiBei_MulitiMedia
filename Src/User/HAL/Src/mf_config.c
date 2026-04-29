@@ -29,7 +29,7 @@
  */
 void MF_Clock_Init(void)
 {
-	SelXTHFToPLL(FL_CMU_PLL_PSC_DIV8, 72); // 先将外部8MHz XTHF分频到1M,再利用PLL锁相环倍频到80M
+	SelXTHFToPLL(FL_CMU_PLL_PSC_DIV8, 72); // XTHF 8MHz / DIV8 → 1MHz × 72 = 72MHz  (PLLclock=72)
 //	SelRCHFToPLL(FL_CMU_RCHF_FREQUENCY_32MHZ,80);
 }
 

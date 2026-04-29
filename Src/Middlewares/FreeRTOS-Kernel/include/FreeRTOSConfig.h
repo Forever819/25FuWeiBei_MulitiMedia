@@ -51,6 +51,8 @@
  * The default value is set to 20MHz and matches the QEMU demo settings.  Your
  * application will certainly need a different value so set this correctly.
  * This is very often, but not always, equal to the main system clock frequency. */
+/* Must match PLL output configured in Src/User/HAL/Src/mf_config.c:
+   SelXTHFToPLL(DIV8, 72) → 8MHz / 8 * 72 = 72MHz */
 #define configCPU_CLOCK_HZ    ( ( unsigned long ) 72000000 )
 
 /* configSYSTICK_CLOCK_HZ is an optional parameter for ARM Cortex-M ports only.
