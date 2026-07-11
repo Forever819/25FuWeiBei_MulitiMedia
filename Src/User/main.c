@@ -1,9 +1,11 @@
+// Encoding: UTF-8
 /*
 FM33FK5 48K RAM  256K FLASH
 *system_fm33fk5xx.c �?已配置Icache和IDWT等，默�?�关�?
 *GPTIM0 用于定时�?�?
 *GPTIM1 用于Delay
 *BSTIM16 用于WAV DAC采样率控�?
+*Helix MP3 DECODE MUST ENABLE OPTIMAZATION o1;
 -Lyrinc
 */
 
@@ -126,7 +128,6 @@ int main(void)
 	PAM8403_Init();
 	LCD_Init();
 	TP_Init();
-
 	FF_Init();
 	GUI_Init();
 
@@ -143,11 +144,11 @@ int main(void)
 			tick_500ms = now;
 			printf("System Running\r\n");
 		}
-		Key_Handler();
-		// Scan_Handler();
-		// FT6336_Scan();
-		// Event_CallBack(displaymode, currnet_song_page, index, is_play, x_pos1);
-		// WAV_Play_Process_Loop();
+		
+		Scan_Handler();
+		FT6336_Scan();
+		Event_CallBack(displaymode, currnet_song_page, index, is_play, x_pos1);
+		WAV_Play_Process_Loop();
 		MP3_Play_Process();
 	}
 #endif
@@ -157,19 +158,22 @@ extern uint32_t ticks;
 void GPTIM0_IRQHandler(void)
 {
 	ticks++;
+	Key_Handler();
+	LED_Handler();
+	WAV_Handler();//处理录音时长
+	
 	FL_GPTIM_ClearFlag_Update(GPTIM0);
 	FL_IWDT_ReloadCounter(IWDT);
-	LED_Handler();
-	WAV_Handler();
 }
 
+
+static FIL file;
+FRESULT res;
+char Song_name[30] = "music/Sophis~1";
+char s_mp3[30] = {0};
+char s_wav[30] = {0};
 void Key_Handler(void)
 {
-	static FIL file;
-	FRESULT res;
-	char Song_name[30] = "music/Sophis~1";
-	char s_mp3[30] = {0};
-	char s_wav[30] = {0};
 	Key_Scan(&Key1);
 	Key_Scan(&Key2);
 	Key_Scan(&Key3);
@@ -200,8 +204,12 @@ void Key_Handler(void)
 	if (Key3.flag_short_pressed)
 	{
 		Key3.flag_short_pressed = 0;
-		WAV_Play(strcat(strcat(s_wav, Song_name), ".wav"));
-		memset(s_wav, 0x00, 30);
+		res = f_open(&file, strcat(strcat(s_mp3, Song_name), ".mp3"), FA_READ);
+		if (res != FR_OK)
+		{
+			printf("f_open failed %d \\r\n", res);
+		}
+		MP3_Play_Start(&file);
 	}
 	if (Key4.flag_short_pressed)
 	{

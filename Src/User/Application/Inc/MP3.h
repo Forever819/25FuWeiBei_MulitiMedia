@@ -76,7 +76,6 @@ void MP3_Play_Resume(void);
 uint8_t MP3_Set_Out_Mode(mp3_out_mode_e mode);
 
 #define MP3_HANDLE	{mp3_err_handle(); printf("%s,%d\r\n",__FILE__,__LINE__);}
-#define BUFF_SIZE	 (3*1024)
 #define ROOT_DIR_PATH   "0:/"
 
 

@@ -1,3 +1,4 @@
+// Encoding: GBK-2312
 #include "LCD.h"
 #include "LCD_font.H"
 #include "ff.h"
@@ -15,7 +16,7 @@
 
 _lcd_dev lcddev;
 u16 POINT_COLOR = 0x0f0f, BACK_COLOR = 0xFFFF;
-extern FIL g_hzk_fp; // éœ€è¦åœ¨å¤–éƒ¨å®šä¹‰å¹¶åˆå§‹åŒ–
+extern FIL g_hzk_fp; // ĞèÒªÔÚÍâ²¿¶¨Òå²¢³õÊ¼»¯
 /*****************************************************************************
  * @name       :void LCD_WR_REG(u8 data)
  * @date       :2018-08-09
@@ -213,7 +214,7 @@ void LCD_Init(void)
 	lcd_spi_init();
 	LCD_GPIOInit();
 	LCD_RESET();
-	//*************3.2 ILI9341 IPSï¿½ï¿½Ê¼ï¿½ï¿½**********//
+	//*************3.2 ILI9341 IPS?????**********//
 	LCD_WR_REG(0xCF);
 	LCD_WR_DATA(0x00);
 	LCD_WR_DATA(0xC1);
@@ -853,7 +854,7 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 	u8 pos, t;
 	u16 colortemp = POINT_COLOR;
 
-	// æ£€æŸ¥æ˜¯å¦ä¸ºå¯æ˜¾ç¤ºASCIIå­—ç¬¦
+	// ¼ì²éÊÇ·ñÎª¿ÉÏÔÊ¾ASCII×Ö·û
 	if (ch < ' ' || ch > '~')
 		return;
 
@@ -893,10 +894,10 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 	LCD_SetWindows(0, 0, lcddev.width - 1, lcddev.height - 1);
 }
 
-//æ³¨é‡Šçš„éƒ¨åˆ†æ˜¯å®ç°unicode è½¬gbkåå†æŸ¥SDå¡å†…éƒ¨çš„hzk16ä½å›¾
-//ä½†æ˜¯éœ€è¦åæŸ¥ffunicodeçš„è¡¨æ¥å®ç°gbkæ˜ å°„ï¼Œ
-//å®é™…ä¸Šå½“ ffconfig.h çš„FF_LFN_UNICODEå€¼ä¸º0çš„æ—¶å€™
-//ä¼šè‡ªåŠ¨å°†æ–‡ä»¶çš„fno.nameè½¬å­˜gbk å·²ç»æŸ¥è¡¨ä¸€æ¬¡äº†
+//×¢ÊÍµÄ²¿·ÖÊÇÊµÏÖunicode ×ªgbkºóÔÙ²éSD¿¨ÄÚ²¿µÄhzk16Î»Í¼
+//µ«ÊÇĞèÒª·´²éffunicodeµÄ±íÀ´ÊµÏÖgbkÓ³Éä£¬
+//Êµ¼ÊÉÏµ± ffconfig.h µÄFF_LFN_UNICODEÖµÎª0µÄÊ±ºò
+//»á×Ô¶¯½«ÎÄ¼şµÄfno.name×ª´ægbk ÒÑ¾­²é±íÒ»´ÎÁË
 //extern const WCHAR uni2oem936[];
 //extern const uint16_t ff_uni2gb_count;
 //static int unicode_to_gb2312(uint32_t code, uint8_t *qu, uint8_t *wei)
@@ -926,31 +927,31 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 //	return 0;
 //}
 //{
-//    // éå†æ˜ å°„è¡¨ï¼Œæ‰¾åˆ°å¯¹åº”çš„ GB2312 ç¼–ç 
+//    // ±éÀúÓ³Éä±í£¬ÕÒµ½¶ÔÓ¦µÄ GB2312 ±àÂë
 //    for (size_t i = 0; i < uni2gb_count; i++) {
 //        if (uni2gb_table[i].unicode == code) {
-//            // æ‰¾åˆ°äº†åŒ¹é…çš„ Unicode å­—ç¬¦
-//            *qu = (uni2gb_table[i].gb2312 >> 8) & 0xFF; // è·å–é«˜å­—èŠ‚
-//            *wei = uni2gb_table[i].gb2312 & 0xFF;      // è·å–ä½å­—èŠ‚
-//            return 1;  // æˆåŠŸæ‰¾åˆ°æ˜ å°„
+//            // ÕÒµ½ÁËÆ¥ÅäµÄ Unicode ×Ö·û
+//            *qu = (uni2gb_table[i].gb2312 >> 8) & 0xFF; // »ñÈ¡¸ß×Ö½Ú
+//            *wei = uni2gb_table[i].gb2312 & 0xFF;      // »ñÈ¡µÍ×Ö½Ú
+//            return 1;  // ³É¹¦ÕÒµ½Ó³Éä
 //        }
 //    }
-//    return 0;  // æ²¡æœ‰æ‰¾åˆ°å¯¹åº”çš„æ˜ å°„
+//    return 0;  // Ã»ÓĞÕÒµ½¶ÔÓ¦µÄÓ³Éä
 //}
 
 //static int unicode_to_gb2312(uint32_t code, uint8_t *qu, uint8_t *wei)
 //{
-//    // éå†æ˜ å°„è¡¨ï¼Œæ‰¾åˆ°å¯¹åº”çš„ GB2312 ç¼–ç 
+//    // ±éÀúÓ³Éä±í£¬ÕÒµ½¶ÔÓ¦µÄ GB2312 ±àÂë
 //    for (size_t i = 0; i < ff_uni2gb_count; i+=2) {
 //        if (uni2oem936[i] == code) {
-//            // æ‰¾åˆ°äº†åŒ¹é…çš„ Unicode å­—ç¬¦
-//            *qu = (uni2oem936[i+1] >> 8) & 0xFF; // è·å–é«˜å­—èŠ‚
-//            *wei = uni2oem936[i+1] & 0xFF;      // è·å–ä½å­—èŠ‚
-//            return 1;  // æˆåŠŸæ‰¾åˆ°æ˜ å°„
+//            // ÕÒµ½ÁËÆ¥ÅäµÄ Unicode ×Ö·û
+//            *qu = (uni2oem936[i+1] >> 8) & 0xFF; // »ñÈ¡¸ß×Ö½Ú
+//            *wei = uni2oem936[i+1] & 0xFF;      // »ñÈ¡µÍ×Ö½Ú
+//            return 1;  // ³É¹¦ÕÒµ½Ó³Éä
 //        }
 //    }
 //		printf("code %d not found\r\n",code);
-//    return 0;  // æ²¡æœ‰æ‰¾åˆ°å¯¹åº”çš„æ˜ å°„
+//    return 0;  // Ã»ÓĞÕÒµ½¶ÔÓ¦µÄÓ³Éä
 //}
 
 //static uint32_t HZK16_offset(uint8_t qu, uint8_t wei)
@@ -984,7 +985,7 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 
 //	while (*str)
 //	{
-//		// æ£€æŸ¥è¾¹ç•Œ
+//		// ¼ì²é±ß½ç
 //		if (current_x > (lcddev.width - 1) || current_y > (lcddev.height - 1))
 //			return;
 
@@ -997,26 +998,26 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 //			break;
 //		}
 
-//		if (cp < 0x80) // ASCIIå­—ç¬¦
+//		if (cp < 0x80) // ASCII×Ö·û
 //		{
-//			// æ£€æŸ¥æ˜¯å¦ä¸ºå¯æ˜¾ç¤ºASCIIå­—ç¬¦
+//			// ¼ì²éÊÇ·ñÎª¿ÉÏÔÊ¾ASCII×Ö·û
 //			if (cp >= ' ' && cp <= '~')
 //			{
 //				LCD_ShowChar(current_x, current_y, font_color, background_color, (u8)cp, mode);
 //				current_x += font_height / 2;
 //			}
 //		}
-//		else // éASCIIå­—ç¬¦(ä¸­æ–‡ç­‰)
+//		else // ·ÇASCII×Ö·û(ÖĞÎÄµÈ)
 //		{
 //			uint8_t qu, wei;
 
-//			// æ£€æŸ¥HZKæ–‡ä»¶æ˜¯å¦æ‰“å¼€
+//			// ¼ì²éHZKÎÄ¼şÊÇ·ñ´ò¿ª
 //			//            if (!(&g_hzk_fp)) {
 //			//                printf("HZK file not opened!\n");
 //			//                LCD_ShowChar(current_x, current_y, POINT_COLOR, BACK_COLOR, '?', font_height, mode);
 //			//                current_x += font_height / 2;
 //			//            }
-//			// å°è¯•è½¬æ¢ä¸ºGB2312
+//			// ³¢ÊÔ×ª»»ÎªGB2312
 //			if (unicode_to_gb2312(cp, &qu, &wei))
 //			{
 //				//                printf("Display Chinese: U+%04X -> GB2312: %02X%02X\n", cp, qu, wei);
@@ -1026,7 +1027,7 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 //			else
 //			{
 //				printf("No GB2312 mapping for U+%04X\n", cp);
-//				// æ— æ³•è½¬æ¢çš„å­—ç¬¦æ˜¾ç¤º?
+//				// ÎŞ·¨×ª»»µÄ×Ö·ûÏÔÊ¾?
 //				LCD_ShowChar(current_x, current_y, font_color, background_color, '?', mode);
 //				current_x += font_height / 2;
 //			}
@@ -1034,7 +1035,7 @@ void LCD_ShowChar(u16 x, u16 y, u16 font_color, u16 background_color, u8 ch, u8 
 
 //		str += step;
 
-//		// ç®€å•çš„æ¢è¡Œå¤„ç†ï¼ˆå¯é€‰ï¼‰
+//		// ¼òµ¥µÄ»»ĞĞ´¦Àí£¨¿ÉÑ¡£©
 //		if (current_x > (lcddev.width - 16))
 //		{
 //			current_x = x;
@@ -1066,7 +1067,7 @@ void LCD_DrawHZK16(FIL *fp, uint8_t qu, uint8_t wei, uint16_t x, uint16_t y, uin
 	}
 }
 
-//å®ç°äº†æ±‰å­—çš„æ˜¾ç¤º ä½†æ˜¯å¦‚æœéœ€è¦æ˜¾ç¤ºcæ–‡ä»¶å†…çš„é™æ€æ±‰å­— éœ€è¦ç”¨gbkç¼–ç cæ–‡ä»¶ï¼
+//ÊµÏÖÁËºº×ÖµÄÏÔÊ¾ µ«ÊÇÈç¹ûĞèÒªÏÔÊ¾cÎÄ¼şÄÚµÄ¾²Ì¬ºº×Ö ĞèÒªÓÃgbk±àÂëcÎÄ¼ş£¡
 void LCD_ShowString(u16 x, u16 y, u16 font_color, u16 background_color, u8 *p, u8 mode)
 {
 		u16 cur_x = x;
@@ -1080,12 +1081,12 @@ void LCD_ShowString(u16 x, u16 y, u16 font_color, u16 background_color, u8 *p, u
             cur_x += 8;
             str++;
         }
-        else // åŒå­—èŠ‚ GBK
+        else // Ë«×Ö½Ú GBK
         {
             uint8_t qu  = (uint8_t)str[0];
             uint8_t wei = (uint8_t)str[1];
 
-            // æ˜¾ç¤ºæ±‰å­—ï¼ˆç›´æ¥ç”¨ HZK16ï¼‰
+            // ÏÔÊ¾ºº×Ö£¨Ö±½ÓÓÃ HZK16£©
             LCD_DrawHZK16(&g_hzk_fp, qu, wei, cur_x, cur_y, font_color);
 
             cur_x += 16;
@@ -1110,25 +1111,25 @@ int LCD_get_text_width(const char *s)
             width += 8;  // ASCII
             s++;
         } else {
-            width += 16; // ä¸­æ–‡
-            s += 3;      // UTF-8 æ±‰å­— 3å­—èŠ‚
+            width += 16; // ÖĞÎÄ
+            s += 3;      // UTF-8 ºº×Ö 3×Ö½Ú
         }
     }
     return width;
 }
 void LCD_printf(uint16_t x, uint16_t y, u16 font_color, u16 background_color,u8 mode, const char *format, ...)
 {
-	va_list args;	  // å®šä¹‰ä¸€ä¸ª va_list ç±»å‹çš„å˜é‡ï¼Œç”¨äºå­˜å‚¨å‚æ•°åˆ—è¡¨
-	char buffer[128]; // å®šä¹‰ä¸€ä¸ªè¶³å¤Ÿå¤§çš„ç¼“å†²åŒº
+	va_list args;	  // ¶¨ÒåÒ»¸ö va_list ÀàĞÍµÄ±äÁ¿£¬ÓÃÓÚ´æ´¢²ÎÊıÁĞ±í
+	char buffer[128]; // ¶¨ÒåÒ»¸ö×ã¹»´óµÄ»º³åÇø
 
-	// 1. åˆå§‹åŒ– va_listï¼Œä½¿å…¶æŒ‡å‘ç¬¬ä¸€ä¸ªå¯å˜å‚æ•°
+	// 1. ³õÊ¼»¯ va_list£¬Ê¹ÆäÖ¸ÏòµÚÒ»¸ö¿É±ä²ÎÊı
 	va_start(args, format);
 
-	// 2. ä½¿ç”¨ vnsprintfï¼ˆva_list ç‰ˆæœ¬çš„ snprintfï¼‰å°†å¯å˜å‚æ•°æ ¼å¼åŒ–åˆ°ç¼“å†²åŒº
-	// vsnprintf æ˜¯å®‰å…¨çš„ï¼Œå› ä¸ºå®ƒä¼šæ£€æŸ¥ç¼“å†²åŒºå¤§å°ï¼Œé˜²æ­¢æº¢å‡º
+	// 2. Ê¹ÓÃ vnsprintf£¨va_list °æ±¾µÄ snprintf£©½«¿É±ä²ÎÊı¸ñÊ½»¯µ½»º³åÇø
+	// vsnprintf ÊÇ°²È«µÄ£¬ÒòÎªËü»á¼ì²é»º³åÇø´óĞ¡£¬·ÀÖ¹Òç³ö
 	vsnprintf(buffer, sizeof(buffer), format, args);
 
-	// 3. ç»“æŸ va_list
+	// 3. ½áÊø va_list
 	va_end(args);
 
 	LCD_ShowString(x, y, font_color, background_color, (uint8_t *)buffer, mode);
@@ -1136,17 +1137,17 @@ void LCD_printf(uint16_t x, uint16_t y, u16 font_color, u16 background_color,u8 
 
 void LCD_printf_center(uint16_t y, u16 font_color, u16 background_color,u8 mode, const char *format, ...)
 {
-	va_list args;	  // å®šä¹‰ä¸€ä¸ª va_list ç±»å‹çš„å˜é‡ï¼Œç”¨äºå­˜å‚¨å‚æ•°åˆ—è¡¨
-	char buffer[128]; // å®šä¹‰ä¸€ä¸ªè¶³å¤Ÿå¤§çš„ç¼“å†²åŒº
+	va_list args;	  // ¶¨ÒåÒ»¸ö va_list ÀàĞÍµÄ±äÁ¿£¬ÓÃÓÚ´æ´¢²ÎÊıÁĞ±í
+	char buffer[128]; // ¶¨ÒåÒ»¸ö×ã¹»´óµÄ»º³åÇø
 
-	// 1. åˆå§‹åŒ– va_listï¼Œä½¿å…¶æŒ‡å‘ç¬¬ä¸€ä¸ªå¯å˜å‚æ•°
+	// 1. ³õÊ¼»¯ va_list£¬Ê¹ÆäÖ¸ÏòµÚÒ»¸ö¿É±ä²ÎÊı
 	va_start(args, format);
 
-	// 2. ä½¿ç”¨ vnsprintfï¼ˆva_list ç‰ˆæœ¬çš„ snprintfï¼‰å°†å¯å˜å‚æ•°æ ¼å¼åŒ–åˆ°ç¼“å†²åŒº
-	// vsnprintf æ˜¯å®‰å…¨çš„ï¼Œå› ä¸ºå®ƒä¼šæ£€æŸ¥ç¼“å†²åŒºå¤§å°ï¼Œé˜²æ­¢æº¢å‡º
+	// 2. Ê¹ÓÃ vnsprintf£¨va_list °æ±¾µÄ snprintf£©½«¿É±ä²ÎÊı¸ñÊ½»¯µ½»º³åÇø
+	// vsnprintf ÊÇ°²È«µÄ£¬ÒòÎªËü»á¼ì²é»º³åÇø´óĞ¡£¬·ÀÖ¹Òç³ö
 	vsnprintf(buffer, sizeof(buffer), format, args);
 
-	// 3. ç»“æŸ va_list
+	// 3. ½áÊø va_list
 	va_end(args);
 
 	LCD_ShowString((LCD_W - LCD_get_text_width(buffer))>>1, y, font_color, background_color, (uint8_t *)buffer, mode);

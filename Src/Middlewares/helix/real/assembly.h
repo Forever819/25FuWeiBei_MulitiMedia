@@ -62,7 +62,7 @@
 
 #pragma warning( disable : 4035 )	/* complains about inline asm not returning a value */
 
-static __inline int MULSHIFT32(int x, int y)	
+__attribute__((always_inline)) static int MULSHIFT32(int x, int y)	
 {
     __asm {
 		mov		eax, x
@@ -71,7 +71,7 @@ static __inline int MULSHIFT32(int x, int y)
 	}
 }
 
-static __inline int FASTABS(int x) 
+__attribute__((always_inline)) static int FASTABS(int x) 
 {
 	int sign;
 
@@ -82,7 +82,7 @@ static __inline int FASTABS(int x)
 	return x;
 }
 
-static __inline int CLZ(int x)
+__attribute__((always_inline)) static int CLZ(int x)
 {
 	int numZeros;
 
@@ -109,7 +109,7 @@ typedef long long Word64;
 typedef __int64 Word64;
 #endif
 
-static __inline Word64 MADD64(Word64 sum, int x, int y)
+__attribute__((always_inline)) static Word64 MADD64(Word64 sum, int x, int y)
 {
 	unsigned int sumLo = ((unsigned int *)&sum)[0];
 	int sumHi = ((int *)&sum)[1];
@@ -124,7 +124,7 @@ static __inline Word64 MADD64(Word64 sum, int x, int y)
 	/* equivalent to return (sum + ((__int64)x * y)); */
 }
 
-static __inline Word64 SHL64(Word64 x, int n)
+__attribute__((always_inline)) static Word64 SHL64(Word64 x, int n)
 {
 	unsigned int xLo = ((unsigned int *)&x)[0];
 	int xHi = ((int *)&x)[1];
@@ -154,7 +154,7 @@ static __inline Word64 SHL64(Word64 x, int n)
 	}
 }
 
-static __inline Word64 SAR64(Word64 x, int n)
+__attribute__((always_inline)) static Word64 SAR64(Word64 x, int n)
 {
 	unsigned int xLo = ((unsigned int *)&x)[0];
 	int xHi = ((int *)&x)[1];
@@ -192,7 +192,7 @@ static __inline Word64 SAR64(Word64 x, int n)
 #define MULSHIFT32	xmp3_MULSHIFT32
 int MULSHIFT32(int x, int y);
 
-static __inline int FASTABS(int x) 
+__attribute__((always_inline)) static int FASTABS(int x) 
 {
 	int sign;
 
@@ -203,7 +203,7 @@ static __inline int FASTABS(int x)
 	return x;
 }
 
-static __inline int CLZ(int x)
+__attribute__((always_inline)) static int CLZ(int x)
 {
 	int numZeros;
 
@@ -221,7 +221,7 @@ static __inline int CLZ(int x)
 
 #elif defined ARM_ADS
 
-static __inline int MULSHIFT32(int x, int y)
+__attribute__((always_inline)) static int MULSHIFT32(int x, int y)
 {
     /* important rules for smull RdLo, RdHi, Rm, Rs:
      *     RdHi and Rm can't be the same register
@@ -241,7 +241,7 @@ static __inline int MULSHIFT32(int x, int y)
     return y;
 }
 
-static __inline int FASTABS(int x) 
+__attribute__((always_inline)) static int FASTABS(int x) 
 {
 	int t=0; /*Really is not necessary to initialiaze only to avoid warning*/
 
@@ -253,7 +253,7 @@ static __inline int FASTABS(int x)
 	return t;
 }
 
-static __inline int CLZ(int x)
+__attribute__((always_inline)) static int CLZ(int x)
 {
 	int numZeros;
 
@@ -271,7 +271,7 @@ static __inline int CLZ(int x)
 
 #elif defined(__GNUC__) && defined(ARM)
 
-static __inline int MULSHIFT32(int x, int y)
+__attribute__((always_inline)) static int MULSHIFT32(int x, int y)
 {
     /* important rules for smull RdLo, RdHi, Rm, Rs:
      *     RdHi and Rm can't be the same register
@@ -289,7 +289,7 @@ static __inline int MULSHIFT32(int x, int y)
     return y;
 }
 
-static __inline int FASTABS(int x) 
+__attribute__((always_inline)) static int FASTABS(int x) 
 {
 	int t=0; /*Really is not necessary to initialiaze only to avoid warning*/
 
@@ -303,7 +303,7 @@ static __inline int FASTABS(int x)
 	return t;
 }
 
-static __inline int CLZ(int x)
+__attribute__((always_inline)) static int CLZ(int x)
 {
 	int numZeros;
 
@@ -320,14 +320,14 @@ static __inline int CLZ(int x)
 }
 
 #elif defined(ARM_TEST)
-static __inline__ int MULSHIFT32(int x, int y)
+__attribute__((always_inline)) static int MULSHIFT32(int x, int y)
 {
 	int zlow;
 	__asm__ volatile ("smull %0,%1,%2,%3" : "=&r" (zlow), "=r" (y) : "r" (x), "1" (y) : "cc");
 	return y;
 }
 
-static __inline int FASTABS(int x)
+__attribute__((always_inline)) static int FASTABS(int x)
 {
 	int sign;
 
@@ -338,7 +338,7 @@ static __inline int FASTABS(int x)
 	return x;
 }
 
-static __inline int CLZ(int x)
+__attribute__((always_inline)) static int CLZ(int x)
 {
 	int numZeros;
 
@@ -356,7 +356,7 @@ x <
 	return numZeros;
 }
 
-//static __inline int CLZ(int x) {
+//__attribute__((always_inline)) static int CLZ(int x) {
 //	int numZeros;
 //
 //	if (!x) {
@@ -381,7 +381,7 @@ typedef union _U64 {
 	} r;
 } U64;
 
-static __inline Word64 MADD64(Word64 sum64, int x, int y)
+__attribute__((always_inline)) static Word64 MADD64(Word64 sum64, int x, int y)
 {
 	U64 u;
 	u.w64 = sum64;
@@ -390,7 +390,7 @@ static __inline Word64 MADD64(Word64 sum64, int x, int y)
 
 	return u.w64;
 }
-static __inline Word64 SAR64(Word64 x, int n)
+__attribute__((always_inline)) static Word64 SAR64(Word64 x, int n)
 {
 	return x >> n;
 

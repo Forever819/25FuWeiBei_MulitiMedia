@@ -1,5 +1,7 @@
 #include "Key.h"
-
+#define KEY_LONG_CNT     450    
+#define KEY_SHORT_CNT    100     
+#define DOUBLE_CLICK_GAP 200    //单位 扫描周期
 Key_Handle Key1 = {
     .KEY_PORT = GPIOC,
     .KEY_PIN = FL_GPIO_PIN_12,

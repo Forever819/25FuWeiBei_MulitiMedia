@@ -17,8 +17,8 @@
 #if 1
 #define MIN_REMAIN 2048
 #define DAC_DATA_SHIFT 10
+#define BUFF_SIZE	 (5*1024)
 #define PCM_BUFFER_SIZE (1152 * 2)
-// #define PCM_BUFFER_SIZE (1152 * 2)
 
 // 地址对齐
 // 1.处理器访问速度更快
@@ -396,16 +396,19 @@ MP3_RESULT MP3_Play_Process(void)
             break;
         }
 
-        if (mp3_ctx.current_buffer == 1)
-        {
-            if (mp3_out_mode == MP3_DAC_Out)
-                MP3_DAC_Data_Process(pcm_buf0, DAC_DMA_Buffer0, mp3_ctx.mp3info.outputSamps, mp3_ctx.mp3info.nChans);
-        }
-        else
-        {
-            if (mp3_out_mode == MP3_DAC_Out)
-                MP3_DAC_Data_Process(pcm_buf1, DAC_DMA_Buffer1, mp3_ctx.mp3info.outputSamps, mp3_ctx.mp3info.nChans);
-        }
+				if(mp3_out_mode != MP3_I2S_Out)
+				{
+					if (mp3_ctx.current_buffer == 1)
+					{
+							if (mp3_out_mode == MP3_DAC_Out)
+									MP3_DAC_Data_Process(pcm_buf0, DAC_DMA_Buffer0, mp3_ctx.mp3info.outputSamps, mp3_ctx.mp3info.nChans);
+					}
+					else
+					{
+							if (mp3_out_mode == MP3_DAC_Out)
+									MP3_DAC_Data_Process(pcm_buf1, DAC_DMA_Buffer1, mp3_ctx.mp3info.outputSamps, mp3_ctx.mp3info.nChans);
+					}
+				}
         if (f_eof(mp3_ctx.f_mp3))
         {
             printf("Reached end of file\r\n");

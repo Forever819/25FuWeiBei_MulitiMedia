@@ -130,5 +130,5 @@ targets:
           vendor: FMSH Devices
         otherCmds: ""
         proType: 1
-        speed: 12000
+        speed: 18000
     uploader: JLink

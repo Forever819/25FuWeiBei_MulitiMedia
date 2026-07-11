@@ -1,3 +1,4 @@
+// Encoding: UTF-8
 #include "debug.h"
 #include "main.h"
 #include "fm33fk5xx_fl.h"
@@ -20,11 +21,11 @@ void DebugInit(void)
 
     uartInitStruct.clockSrc = FL_CMU_UART0_CLK_SOURCE_APBCLK;
 	
-	uartInitStruct.baudRate            = 115200;							        //²¨ÌØÂÊ
-	uartInitStruct.dataWidth           = FL_UART_DATA_WIDTH_8B;			      	//Êý¾ÝÎ»Êý
+	uartInitStruct.baudRate            = 115200;							        //ï¿½ï¿½ï¿½ï¿½ï¿½ï¿½
+	uartInitStruct.dataWidth           = FL_UART_DATA_WIDTH_8B;			      	//ï¿½ï¿½ï¿½ï¿½Î»ï¿½ï¿½
 	uartInitStruct.stopBits            = FL_UART_STOP_BIT_WIDTH_1B;				//Í£Ö¹Î»
-	uartInitStruct.parity              = FL_UART_PARITY_EVEN;				        //ÆæÅ¼Ð£Ñé
-	uartInitStruct.transferDirection   = FL_UART_DIRECTION_TX_RX;	                //½ÓÊÕ-·¢ËÍÊ¹ÄÜ
+	uartInitStruct.parity              = FL_UART_PARITY_EVEN;				        //ï¿½ï¿½Å¼Ð£ï¿½ï¿½
+	uartInitStruct.transferDirection   = FL_UART_DIRECTION_TX_RX;	                //ï¿½ï¿½ï¿½ï¿½-ï¿½ï¿½ï¿½ï¿½Ê¹ï¿½ï¿½
 	FL_UART_Init(UART0, &uartInitStruct);	
     
     FL_GPIO_ResetOutputPin(LED0_GPIO, LED0_PIN);

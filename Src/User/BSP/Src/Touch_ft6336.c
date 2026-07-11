@@ -46,7 +46,6 @@ uint8_t FT6336_WR_Reg(uint16_t reg, uint8_t *buf, uint8_t len)
 //******************************************************************************/
 void FT6336_RD_Reg(uint16_t reg, uint8_t *buf, uint8_t len)
 {
-	// I2C_Read_Bottom(I2C0, FT_CMD_WR, reg, 1, buf, len);
 	HAL_I2C_Receive(I2C1, FT_CMD_WR, reg, buf, len);
 }
 

@@ -1,3 +1,4 @@
+// Encoding: UTF-8
 #include "WAV.h"
 
 #include "stdio.h"
@@ -389,7 +390,8 @@ void HAL_I2S_RX_Callback(void)
     }
 
     wav_record_file_size += bw;
-    if(bw != WAV_Write_BUFFER_SIZE / 2){
+    if (bw != WAV_Write_BUFFER_SIZE / 2)
+    {
         printf("error\r\n");
     }
     if (wav_record_stop_flag) // 外部触发标志位后关闭录音

@@ -1,5 +1,5 @@
+// Encoding: UTF-8
 #include "myfatfs.h"
-
 #include "stdio.h"
 #include "string.h"
 #include <ctype.h>

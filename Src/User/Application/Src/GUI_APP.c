@@ -1,3 +1,4 @@
+// Encoding: GB-2312
 #include "GUI_APP.h"
 
 #include "IMG_Reader.h"
@@ -11,7 +12,6 @@
 #include <stdbool.h>
 
 // Global variables
-
 static uint16_t song_count = 0, photo_count = 0;
 static char song_title[256] = {"NULL"};
 static char song_artist[256] = {"NULL"};
@@ -47,7 +47,7 @@ static void draw_header(const char *title)
 static void draw_back_button()
 {
 	LCD_Fill(10, 5, 50, 35, List_BackGround_Color);
-	LCD_printf(15, 12, BLACK, BLUE, 1, "����");
+	LCD_printf(15, 12, BLACK, BLUE, 1, "????");
 }
 static void draw_coding_select_button()
 {
@@ -109,7 +109,7 @@ void Music_Player_UI()
 	// Text
 	const char *text = "MP3000";
 	LCD_printf_center(2, WHITE, BLUE, 1, "%s", text);
-	const char *text1 = "����΢����";
+	const char *text1 = "?????????";
 	LCD_printf_center(300, WHITE, BLUE, 1, "%s", text1);
 }
 static void draw_photo_list(uint8_t start_index)
@@ -131,7 +131,7 @@ static void draw_photo_list(uint8_t start_index)
 			}
 		}
 
-		// y��������ڷ�ҳ������?
+		// y??????????????????
 		uint16_t y_pos = 60 + (i - start_index) * LIST_ITEM_HEIGHT;
 
 		LCD_printf(15, y_pos, BLACK, List_BackGround_Color, 0, "%d", i);
@@ -144,7 +144,7 @@ static void draw_song_list(uint8_t start_index, uint8_t count)
 	GUI_Song_t song;
 	char file_path[256];
 	char *file_ext;
-	int8_t song_ffname_pattern = 0; // 0 ����-���� 1����-���� 2����
+	int8_t song_ffname_pattern = 0; // 0 ????-???? 1????-???? 2????
 	uint32_t offset, samplefreq;
 	uint8_t is_stereo_wav;
 	float duration = 0.0f;
@@ -156,7 +156,7 @@ static void draw_song_list(uint8_t start_index, uint8_t count)
 			if (FF_get_file_by_index(MUSIC_PATH, ".mp3", i, file_path))
 				break;
 		}
-		// ���ļ���ʽ������ʱ�� ���� ������
+		// ????????????????? ???? ??????
 		file_ext = FF_get_file_ext_name(file_path);
 		if (file_ext != NULL && strcasecmp(file_ext, "wav") == 0)
 		{
@@ -171,27 +171,27 @@ static void draw_song_list(uint8_t start_index, uint8_t count)
 			song.duration = 0.0f;
 		}
 
-		// �����ļ���ģ������ȡ���ֺ͸�����Ϣ
+		// ????????????????????????????
 		switch (song_ffname_pattern)
 		{
 		case 0:
 			song.sep_pos = strstr(file_path, " - ");
 			if (song.sep_pos)
-			{ // ���ж��Ƿ��ҵ�
+			{ // ???��???????
 				*song.sep_pos = '\0';
-				song.artist = &file_path[9]; // ����·��
+				song.artist = &file_path[9]; // ????��??
 				song.title = song.sep_pos + 3;
 			}
 			else
 			{
 				song.artist = "NULL";
 				song.title = file_path;
-				song.sep_pos = NULL; // û�зָ���
+				song.sep_pos = NULL; // ??��????
 			}
 			break;
 
 		case 1:
-			// �������� - ����
+			// ???????? - ????
 			song.sep_pos = strstr(file_path, " - ");
 			if (song.sep_pos)
 			{
@@ -214,13 +214,13 @@ static void draw_song_list(uint8_t start_index, uint8_t count)
 			break;
 		}
 
-		//  ���?
+		//  ????
 		LCD_printf(5, y_base, BLACK, List_BackGround_Color, 0, "%d", i);
-		// ����
+		// ????
 		LCD_printf(30, y_base - 8, BLACK, List_BackGround_Color, 1, "%s", song.title);
-		// ����
+		// ????
 		LCD_printf(30, y_base + 8, BLACK, List_BackGround_Color, 1, "%s", song.artist);
-		// ʱ��
+		// ???
 		LCD_printf(200, y_base + 8, BLACK, List_BackGround_Color, 1, "%d:%d", (uint16_t)song.duration / 60, (uint16_t)song.duration % 60);
 	}
 }
@@ -282,11 +282,11 @@ void Music_Play_UI(uint8_t song_index)
 void Photo_List_UI()
 {
 	LCD_Clear(WHITE);
-	draw_header("ͼƬ�б�");
+	draw_header("???��?");
 	draw_list_background();
 	draw_back_button();
 
-	// ��ʾ��ҳ��ť
+	// ?????????
 	if (currnet_photo_page > 1)
 	{
 		LCD_Fill(15, 275, 55, 300, List_BackGround_Color);
@@ -328,7 +328,7 @@ void Photo_Disp_UI(uint8_t photo_index)
 void Music_Record_UI()
 {
 	LCD_Clear(WHITE);
-	draw_header("¼���б�");
+	draw_header("????��?");
 	draw_list_background();
 	draw_back_button();
 
@@ -352,7 +352,7 @@ void Music_Record_UI()
 void Recorder_List_UI()
 {
 	LCD_Clear(WHITE);
-	draw_header("¼������");
+	draw_header("???????");
 	draw_list_background();
 	draw_back_button();
 
@@ -519,19 +519,19 @@ static void handle_photo_list_touch()
 			displaymode = Photo_Disp;
 	}
 
-	// ��ҳ��ť����
+	// ??????????
 	GUI_TouchArea_t prev_page = {15, 275, 40, 25};
 	GUI_TouchArea_t next_page = {185, 275, 40, 25};
 
 	if (is_touch_in_area(&prev_page) && currnet_photo_page > 1)
 	{
 		currnet_photo_page--;
-		Photo_List_UI(); // ����ˢ�½���
+		Photo_List_UI(); // ??????????
 	}
 	else if (is_touch_in_area(&next_page) && currnet_photo_page < photo_page_max)
 	{
 		currnet_photo_page++;
-		Photo_List_UI(); // ����ˢ�½���
+		Photo_List_UI(); // ??????????
 	}
 }
 
